@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="632b3e57-78a9-4f21-9874-dfb38c8938f4" name="Changes" comment="Merge branch 'feature/t2-hero-aufbauen' into testing&#10;&#10;# Conflicts:&#10;#&#9;index.html">
+      <change beforePath="$PROJECT_DIR$/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/index.html" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="ComposerSettings">
+    <execution>
+      <executable />
+    </execution>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_BRANCH_BY_REPOSITORY">
+      <map>
+        <entry key="$PROJECT_DIR$" value="testing" />
+      </map>
+    </option>
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;snm-ayman&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/snm-ayman/dsd-g3-find-your-dream.git&quot;,
+    &quot;accountId&quot;: &quot;14b2de32-654d-4ae0-934d-6fcaea7369d0&quot;
+  }
+}</component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.000000001220399" />
+      <entry key="MS500" value="1.0164930268380932" />
+      <entry key="S2" value="1.3584089921573799" />
+      <entry key="S5" value="1.6860700367235797" />
+      <entry key="S10" value="2.017872178145585" />
+      <entry key="S30" value="2.8567806543451244" />
+      <entry key="S60" value="3.322984324884028" />
+      <entry key="M2" value="3.6296227648323547" />
+      <entry key="M5" value="3.843356978629041" />
+      <entry key="M10" value="3.9201862016003606" />
+      <entry key="M15" value="3.9464844070136387" />
+      <entry key="M30" value="4.039141861487508" />
+      <entry key="H1" value="7.064359099685129" />
+      <entry key="H2" value="25.349532255594244" />
+      <entry key="H4" value="66.71288249992696" />
+      <entry key="D1" value="252.12708372731652" />
+      <entry key="W1" value="348.5446942366066" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="4.02426201522041E-129" />
+      <entry key="MS500" value="2.0938099046532394E-26" />
+      <entry key="S2" value="3.8039457312060987E-7" />
+      <entry key="S5" value="0.002704541967686272" />
+      <entry key="S10" value="0.052005210966654794" />
+      <entry key="S30" value="0.37326358320833564" />
+      <entry key="S60" value="0.6109530122753595" />
+      <entry key="M2" value="0.7816348330744731" />
+      <entry key="M5" value="0.9061530615040505" />
+      <entry key="M10" value="0.9519207225340632" />
+      <entry key="M15" value="0.9676853359559388" />
+      <entry key="M30" value="0.9856456504009378" />
+      <entry key="H1" value="1.0983449857613494" />
+      <entry key="H2" value="1.8427901202628376" />
+      <entry key="H4" value="4.602026069741828" />
+      <entry key="D1" value="29.88844865301114" />
+      <entry key="W1" value="45.586198498997895" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="0.7631296055065087" />
+      <entry key="MS500" value="0.9633012843961144" />
+      <entry key="S2" value="1.3418906392693875" />
+      <entry key="S5" value="1.680271566452736" />
+      <entry key="S10" value="2.0592088698644635" />
+      <entry key="S30" value="3.213574884527284" />
+      <entry key="S60" value="3.920964325056319" />
+      <entry key="M2" value="4.40307075142193" />
+      <entry key="M5" value="4.745739078556295" />
+      <entry key="M10" value="4.870130236296464" />
+      <entry key="M15" value="4.91283100518448" />
+      <entry key="M30" value="5.024105551629832" />
+      <entry key="H1" value="8.162310030840011" />
+      <entry key="H2" value="27.19194470337708" />
+      <entry key="H4" value="71.31432317159239" />
+      <entry key="D1" value="282.0147419983997" />
+      <entry key="W1" value="394.1307171417857" />
+    </decayedShown>
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 6,
+  &quot;fromUser&quot;: false
+}</component>
+  <component name="ProjectId" id="3NmSgYeHX0QQI8oIlrNTlpxi2aH" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "JavaScript Debug.index.html.executor": "Run",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "git-widget-placeholder": "feature/t2-hero-aufbauen",
+    "last_opened_file_path": "D:/Weiterbildung/Projects/frontend-project/assets",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm"
+  }
+}]]></component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="D:\Weiterbildung\Projects\frontend-project\assets" />
+    </key>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-js-predefined-d6986cc7102b-9f26556bf277-JavaScript-PS-263.9005.83" />
+        <option value="bundled-php-predefined-a98d8de5180a-e98621204811-com.jetbrains.php.sharedIndexes-PS-263.9005.83" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="632b3e57-78a9-4f21-9874-dfb38c8938f4" name="Changes" comment="" />
+      <created>1797850860514</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1797850860514</updated>
+      <workItem from="1797850861556" duration="220000" />
+      <workItem from="1797933859107" duration="5846000" />
+      <workItem from="1797945933079" duration="8867000" />
+      <workItem from="1798013311622" duration="5095000" />
+    </task>
+    <task id="LOCAL-00001" summary="Repo init">
+      <option name="closed" value="true" />
+      <created>1797935866391</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1797935866391</updated>
+    </task>
+    <task id="LOCAL-00002" summary="Komponente Hero | Testimonials | T3 einbauen">
+      <option name="closed" value="true" />
+      <created>1797995022458</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1797995022458</updated>
+    </task>
+    <option name="localTasksCounter" value="3" />
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="Repo init" />
+    <MESSAGE value="Komponente Hero | Testimonials | T3 einbauen" />
+    <option name="LAST_COMMIT_MESSAGE" value="Komponente Hero | Testimonials | T3 einbauen" />
+  </component>
+</project>
