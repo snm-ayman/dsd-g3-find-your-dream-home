@@ -1,0 +1,15 @@
+{
+  "student": "tabeoka",
+  "unlocks": [
+    {
+      "task": "T5",
+      "at": "2026-12-23T10:16:31.047Z",
+      "route": "written",
+      "branch": "T5-residences",
+      "commits": [
+        "8cedd3b6df79bad5d30766a0801be234b9ef1e28",
+        "6a79e586d487f0a270ffc71cc9479bdd61c42825"
+      ]
+    }
+  ]
+}

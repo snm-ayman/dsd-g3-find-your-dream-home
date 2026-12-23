@@ -1,25 +1,122 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+<html lang="en" xmlns="http://www.w3.org/1999/html">
 
-    <!-- Rename this. It is the first thing FR008 touches, and it is what shows
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Rename this. It is the first thing FR008 touches, and it is what shows
          up in the browser tab and in the Google result. -->
-    <title>Find Your Dream Home</title>
+  <title>Find Your Dream Home</title>
 
-    <!-- Tailwind, straight from the CDN. No build step, no install, nothing to
+  <!-- Tailwind, straight from the CDN. No build step, no install, nothing to
          run before the page works — open the file and it is styled. This line is
          FR005, already done. -->
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 
-    <!-- Your own stylesheet, for the few things utilities cannot say. It is also
+  <!-- Your own stylesheet, for the few things utilities cannot say. It is also
          what switches on the Tailwind IntelliSense extension — see styles.css. -->
-    <link rel="stylesheet" href="styles.css" />
-  </head>
+  <link rel="stylesheet" href="styles.css" />
+  <style type="text/tailwindcss">
+    @theme {
+      --color-brand-dark: #2b1b12;
+      --color-brand-text: #4f3527;
+      --color-brand-muted: #695346;
+      --color-brand-card: #ddc7bb;
+      --color-brand-bg: #fef7f2;
+      --color-brand-input: #fbf5f1;
+      --font-montserrat: "Montserrat", sans-serif;
+    }
 
-  <body>
-    <!--
+
+
+    @layer components {
+      .btn-primary {
+        @apply rounded-lg border border-brand-dark bg-brand-dark px-6 py-2 text-lg text-white
+          hover:cursor-pointer
+          hover:shadow-lg
+          hover:shadow-brand-muted/40
+          transition-shadow duration-200 ease-in-out
+          focus:outline-2
+          focus:outline-offset-2
+          focus:outline-brand-dark
+      }
+
+      .search-input {
+        @apply rounded-lg bg-brand-input py-3 pl-2 pr-9
+        placeholder:font-semibold placeholder:text-brand-muted
+        transition-shadow duration-200
+        hover:shadow-md hover:shadow-brand-muted/20
+        focus:outline-2 focus:outline-offset-2 focus:outline-brand-dark;
+      }
+
+      .testimonial-card {
+        @apply rounded-2xl bg-brand-card pb-8;
+      }
+    }
+  </style>
+</head>
+
+<body class="font-montserrat">
+     <header class="bg-brand-bg">
+     <div class="relative w-full max-w-7xl mx-auto px-4 py-6 md:p-6 flex items-center justify-between">
+          <a href="index.html" class="inline-flex items-end font-extrabold text-[26px] leading-none tracking-tight text-[#2B1B12]" aria-label="Dwello Startseite">
+     <svg class="h-[29px] w-auto fill-[#2B1B12]" viewBox="0 0 34 29" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="14" height="2.4"/>
+          <rect x="0" y="4.5" width="24" height="2.4"/>
+          <rect x="0" y="9" width="2.4" height="20"/>
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M6 9H17C24.5 9 30 13.5 30 19C30 24.5 24.5 29 17 29H6V9ZM12.5 13.8V24.2H16.8C20.8 24.2 23.5 22 23.5 19C23.5 16 20.8 13.8 16.8 13.8H12.5Z"/>
+     </svg>
+     <span class="-ml-[2px]">wello</span>
+</a>
+          <nav aria-label="Hauptnavigation" class="hidden md:block">
+             <ul class="flex items-center gap-8 font-bold text-sm">
+               <li><a href="#Home" class="hover:opacity-70 transition-opacity">Home</a></li>
+               <li><a href="#Service" class="hover:opacity-70 transition-opacity">Service</a></li>
+               <li><a href="#Agents" class="hover:opacity-70 transition-opacity">Agents</a></li>
+               <li><a href="#Contacts" class="hover:opacity-70 transition-opacity">Contact</a></li>
+             </ul>
+          </nav>
+     <div class="flex items-center gap-2 md:gap-8">
+          <button type="button" class="p-1 hover:opacity-70 transition-opacity" aria-label="Suche öffnen">
+               <svg class="size-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="m21 21-4.3-4.3"></path>
+               </svg>
+          </button>
+          <a href="#profile" class="p-1 hover:opacity-70 transition-opacity" aria-label="Benutzerprofil">
+               <svg class="size-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+               <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
+               <circle cx="12" cy="7" r="4"></circle>
+               </svg>
+          </a>
+          <a href="#signup" class="whitespace-nowrap py-2.5 px-3 sm:px-4 md:px-6 bg-[#2B1B12] text-white text-sm font-medium rounded-lg hover:bg-[#2B1B12]/90 transition-all">
+     Sign up
+          </a>
+          <details class="md:hidden">
+               <summary class="list-none [&::-webkit-details-marker]:hidden cursor-pointer p-1 hover:opacity-70 transition-opacity">
+                    <span class="sr-only">Menü öffnen</span>
+                    <svg class="size-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                         <path d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+               </summary>
+               <nav aria-label="Hauptnavigation" class="absolute left-0 right-0 top-full z-10 bg-brand-bg shadow-md px-4 py-4">
+                    <ul class="flex flex-col gap-4 font-bold text-sm">
+                         <li><a href="#Home" class="hover:opacity-70 transition-opacity">Home</a></li>
+                         <li><a href="#Service" class="hover:opacity-70 transition-opacity">Service</a></li>
+                         <li><a href="#Agents" class="hover:opacity-70 transition-opacity">Agents</a></li>
+                         <li><a href="#Contacts" class="hover:opacity-70 transition-opacity">Contact</a></li>
+                    </ul>
+               </nav>
+          </details>
+     </div>
+     </div>
+</header>
+  <!--
+
       This file is yours to type.
 
       The eight markers below are the tasks from README.md, in page order. They
@@ -39,29 +136,152 @@
       Nothing reads them.
     -->
 
-    <!-- T1 — Header and navigation.
+  <!-- T1 — Header and navigation.
          How someone gets from the top of the page to everything below it. There
          is an element that means "this is the site's navigation"; find it rather
          than saying so in a class name. On a phone this has to survive without
          JavaScript. -->
 
-    <!-- T2 — Hero and property search bar.
-         The first screenful: the headline, the line of promise under it, the
-         image, and the search controls. A page has one h1, and this is where it
-         goes. The search controls are real form elements even though nothing is
-         submitted anywhere yet — a label belongs to every one of them. -->
+  <!-- T2 — Hero and property search bar.-->
+  <main class="main__content" id="mainContent">
+    <section class="hero__container relative bg-brand-bg pb-10 md:pb-0 px-[32px] mb-[160px]"
+      aria-labelledby="hero-title">
+      <div class="mx-auto w-full max-w-[1440px]">
+        <div class="article__hero">
+          <div class="flex items-center flex-col gap-6 md:flex-row md:items-center">
+            <div class="hero__text md:w-1/2 flex flex-col
+            gap-10 items-start md:px-7">
+              <h1 id="hero-title" class="text-4xl text-[#2b1b12] font-bold md:text-7xl">Find Your Dream Home</h1>
+              <p class="max-w-lg text-brand-text text-lg font-bold">Explore our curated selection of exquisite properties meticulously tailored to your unique dream home vision</p>
+              <a href="#" class="btn-primary">Sign up</a>
+            </div>
+            <div class="hero__image md:w-1/2">
+              <div class="hero__image-container">
+                <figure class="hero__image-figure">
+                  <img class="img w-full" src="./assets/haus.svg" alt="Modern three-story house with glass balconies" />
+                </figure>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="hero__search relative top-[72px]">
+          <div class="search__form flex justify-center mx-[18px] md:mx-0">
+            <form id="search-form"
+              class="search__form-container flex flex-col md:flex-row flex-wrap items-center gap-[18px] md:gap-16 bg-brand-card px-6 py-12 rounded-[18px]">
 
-    <!-- T3 — "We help you find" section, with the stats row.
-         An image beside a block of text, and three numbers with captions. Ask
-         what the numbers *are* before you decide which element holds them. This
-         is the first section where the phone and the desktop layouts genuinely
-         differ. -->
+              <div class="search__form-group relative">
+                <label for="location" class="sr-only">Location</label>
+                <input type="text" id="location" name="location" placeholder="Location" class="search-input">
+                <svg class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 size-4 text-brand-muted"
+                  viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z" />
+                </svg>
+              </div>
+
+              <div class="search__form-group relative">
+                <label for="type" class="sr-only">Type</label>
+                <input type="text" id="type" name="type" placeholder="Type" class="search-input">
+                <svg class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 size-4 text-brand-muted"
+                  viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 3 2 12h3v8h5v-5h4v5h5v-8h3L12 3z" />
+                </svg>
+              </div>
+
+              <div class="search__form-group relative">
+                <label for="price" class="sr-only">Price</label>
+                <input type="number" id="price" name="price" placeholder="Price" class="search-input">
+                <svg class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 size-4 text-brand-muted"
+                  viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15.9V19h-2v-1.1c-1.6-.3-3-1.3-3.1-3h1.8c.1.9.9 1.5 2.3 1.5 1.5 0 1.9-.7 1.9-1.2 0-.6-.3-1.2-2-1.6-1.9-.5-3.2-1.2-3.2-2.8 0-1.3 1.1-2.2 2.3-2.5V7h2v1.3c1.4.3 2.2 1.4 2.2 2.6h-1.8c0-.9-.5-1.5-1.8-1.5-1.2 0-1.9.5-1.9 1.3 0 .6.5 1 2 1.4s3.2 1 3.2 3c0 1.4-1.1 2.3-2.4 2.6z" />
+                </svg>
+              </div>
+
+              <div class="form__nav">
+                <input type="submit" value="Search" class="btn-primary">
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- T3 — "We help you find" section, with the stats row. -->
+    <section class="my-14  px-8">
+      <div class="mx-auto w-full max-w-[1440px] flex flex-col md:flex-row md:gap-5 md:gap-[120px] items-start gap-8">
+        <div class="image__container md:w-1/2">
+          <figure>
+            <img class="w-full rounded-lg" src="./assets/haus-pool.jpg" alt="A moderne hause with a pool and a garden">
+          </figure>
+        </div>
+        <div class="md:w-1/2 flex flex-col justify-start gap-8">
+          <h2 class="text-[32px] md:text-[40px] text-[#2b1b12] font-bold">We Help You To Find Your Dream
+            Home</h2>
+          <p class="text-brand-text font-bold">From cozy cottages to luxurious estates, our dedicated team guides you
+            through every step of the journey,
+            ensuring your dream home becomes a reality</p>
+
+          <div>
+            <dl class="flex flex-wrap gap-6 justify-between">
+              <div class="flex flex-col-reverse">
+                <dt class="text-lg">Houses Available</dt>
+                <dd class=" text-[48px] font-semibold ">8K+</dd>
+              </div>
+              <div class="flex flex-col-reverse">
+                <dt class="text-lg">Trusted Agents</dt>
+                <dd class=" text-[48px] font-semibold ">2K+</dd>
+              </div>
+              <div class="flex flex-col-reverse">
+                <dt class="text-lg">Houses Sold</dt>
+                <dd class="text-[48px] font-semibold ">6K+</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+
+    </section>
 
     <!-- T4 — "Why choose us" feature cards.
          Four cards, each an icon, a short heading and a sentence. They are a
          set, and there is markup that says "these are a set". Watch your heading
          levels: these sit under the section's own heading. -->
 
+         <section id="why-choose-us" class="px-5 py-15 max-w-7xl mx-auto">
+
+          <h2 class="text-4xl text-black text-center font-extrabold mb-5">Why Choose Us</h2>
+
+          <p class="max-w-2xl text-center font-bold mb-12 mx-auto">Buying a home comes with a lot of paperwork and legal questions. We guide you through all of it, from your first viewing until after you've moved in.</p>
+
+          <ul class="grid grid-cols-1 md:grid-cols-2 gap-5 lg:gap-8 lg:grid-cols-4 my-6">
+
+               <li class="bg-[#DDC7BB] rounded-2xl shadow-2xs px-3 py-2">
+                    <img src="assets/file-search.svg" alt="" class="w-20 h-20 bg-[#FBF5F1] rounded-xl my-3 mx-2 p-4">
+                    <h3 class="font-bold m-2 text-xl">Contract review</h3>
+                    <p class="m-2">We go through your purchase contract with you, so you know exactly what you're signing.</p>
+               </li>
+
+               <li class="bg-[#DDC7BB] rounded-2xl shadow-2xs px-3 py-2">
+                    <img src="assets/calendar-check.svg" alt="" class="w-20 h-20 bg-[#FBF5F1] rounded-xl my-3 mx-2 p-4">
+                    <h3 class="font-bold m-2 text-xl">Notary appointment</h3>
+                    <p class="m-2">We arrange your appointment with the notary and come with you on the day.</p>
+               </li>
+
+               <li class="bg-[#DDC7BB] rounded-2xl shadow-2xs px-3 py-2">
+                    <img src="assets/landmark.svg" alt="" class="w-20 h-20 bg-[#FBF5F1] rounded-xl my-3 mx-2 p-4">
+                    <h3 class="font-bold m-2 text-xl">Land registry</h3>
+                    <p class="m-2">We follow your entry in the land register until the home is officially yours.</p>
+               </li>
+
+               <li class="bg-[#DDC7BB] rounded-2xl shadow-2xs px-3 py-2">
+                    <img src="assets/map-pin-house.svg" alt="" class="w-20 h-20 bg-[#FBF5F1] rounded-xl my-3 mx-2 p-4">
+                    <h3 class="font-bold m-2 text-xl">Address registration</h3>
+                    <p class="m-2">We help you register your new address once you've moved in.</p>
+               </li>
+
+          </ul>
+
+          </section>
     <!-- T5 — Popular residences: the property cards.
          Three cards, each with a photo, a location, the beds-and-baths details
          and a price. This is the section where the same markup repeats with
@@ -69,20 +289,425 @@
          times — and whatever you get wrong, likewise. Every image needs alt
          text that says something. -->
 
+  <section aria-labelledby="residences-heading" class="py-16 px-6">
+  <div class="max-w-7xl mx-auto">
+    <h2 id="residences-heading" class="text-3xl md:text-4xl font-extrabold text-center text-[#2B1B12] mb-12">
+      Our Popular Residences
+    </h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <article class="bg-[#DDC7BB] rounded-2xl overflow-hidden shadow-sm">
+        <img src="pics/card1opr.png" alt="Moderne Luxusvilla mit Pool in San Francisco, California" class="w-full h-64 object-cover">
+        <div class="p-6 text-[#2B1B12]">
+          <h3 class="flex items-center gap-2 text-lg font-bold mb-4">
+            <svg class="size-5 shrink-0 fill-[#2B1B12]" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z"/>
+            </svg>
+            <span>San Francisco, California</span>
+          </h3>
+
+          <ul class="flex items-center gap-6 text-sm font-semibold text-[#4F3527] mb-6">
+            <li class="flex items-center gap-2">
+              <svg class="size-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 10h18v9H3zM5 10V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v4M3 19v2M21 19v2"/>
+              </svg>
+              <span>4 Rooms</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <svg class="size-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 4h16v16H4zM9 4v16M4 12h5"/>
+              </svg>
+              <span>3,500 sq ft</span>
+            </li>
+          </ul>
+
+          <div class="flex items-center justify-between">
+            <a href="#signup" class="py-2.5 px-5 bg-[#2B1B12] text-white text-sm font-semibold rounded-lg hover:opacity-90 transition-opacity">
+              Sign up
+            </a>
+            <p class="text-lg font-extrabold text-[#2B1B12]">$2,500,000</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="bg-[#DDC7BB] rounded-2xl overflow-hidden shadow-sm">
+        <img src="pics/card2opr.png" alt="Moderne Villa mit Pool bei Abenddämmerung in Beverly Hills, California" class="w-full h-64 object-cover">
+        <div class="p-6 text-[#2B1B12]">
+          <h3 class="flex items-center gap-2 text-lg font-bold mb-4">
+            <svg class="size-5 shrink-0 fill-[#2B1B12]" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z"/>
+            </svg>
+            <span>Beverly Hills, California</span>
+          </h3>
+
+          <ul class="flex items-center gap-6 text-sm font-semibold text-[#4F3527] mb-6">
+            <li class="flex items-center gap-2">
+              <svg class="size-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 10h18v9H3zM5 10V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v4M3 19v2M21 19v2"/>
+              </svg>
+              <span>3 Rooms</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <svg class="size-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 4h16v16H4zM9 4v16M4 12h5"/>
+              </svg>
+              <span>1,500 sq ft</span>
+            </li>
+          </ul>
+
+          <div class="flex items-center justify-between">
+            <a href="#signup" class="py-2.5 px-5 bg-[#2B1B12] text-white text-sm font-semibold rounded-lg hover:opacity-90 transition-opacity">
+              Sign up
+            </a>
+            <p class="text-lg font-extrabold text-[#2B1B12]">$850,000</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="bg-[#DDC7BB] rounded-2xl overflow-hidden shadow-sm">
+        <img src="pics/card3opr.png" alt="Zweistöckige Design-Villa mit Pool in Palo Alto, California" class="w-full h-64 object-cover">
+        <div class="p-6 text-[#2B1B12]">
+          <h3 class="flex items-center gap-2 text-lg font-bold mb-4">
+            <svg class="size-5 shrink-0 fill-[#2B1B12]" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z"/>
+            </svg>
+            <span>Palo Alto, California</span>
+          </h3>
+
+          <ul class="flex items-center gap-6 text-sm font-semibold text-[#4F3527] mb-6">
+            <li class="flex items-center gap-2">
+              <svg class="size-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 10h18v9H3zM5 10V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v4M3 19v2M21 19v2"/>
+              </svg>
+              <span>6 Rooms</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <svg class="size-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 4h16v16H4zM9 4v16M4 12h5"/>
+              </svg>
+              <span>4,000 sq ft</span>
+            </li>
+          </ul>
+
+          <div class="flex items-center justify-between">
+            <a href="#signup" class="py-2.5 px-5 bg-[#2B1B12] text-white text-sm font-semibold rounded-lg hover:opacity-90 transition-opacity">
+              Sign up
+            </a>
+            <p class="text-lg font-extrabold text-[#2B1B12]">$3,700,000</p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
     <!-- T6 — Testimonials.
-         Three quotes, each with a name and a face. There is an element for a
-         quotation and an element for saying who said it; using them is the
-         point of FR004. The carousel dots in the design can stay as plain
-         markup — nothing has to move. -->
+               Three quotes, each with a name and a face. There is an element for a
+               quotation and an element for saying who said it; using them is the
+               point of FR004. The carousel dots in the design can stay as plain
+               markup — nothing has to move. -->
+    <section class="py-16 bg-brand-bg  px-8" aria-labelledby="testimonials">
+      <div class="mx-auto w-full max-w-[1440px] flex flex-col items-center justify-center">
+        <h2 class=" text-[32px] p-8 md:text-[40px] text-[#2b1b12] pb-8 font-bold" id="testimonials">What
+          People Say About Dwello</h2>
+        <div class="flex flex-col md:flex-row gap-8">
+        <article class="testimonial-card">
+          <div class="image__container flex flex-col gap-[24px]">
+            <figure>
+              <img class="max-w-full object-cover w-full rounded-t-[18px] h-[169px]" src="./assets/room-one.jpg"
+                alt="A room with a bed" height="169">
+            </figure>
+
+            <div class="card__info flex flex-col px-[18px] gap-[15px]">
+              <figure class="flex flex-col gap-[22px]">
+
+
+                <div class="flex items-center justify-between gap-[10px]">
+
+                  <div class="flex items-center gap-[10px]">
+                    <img class="rounded-[50%] h-[50px] w-[50px]" src="./assets/Person/p1.jpg" width="50" height="50"
+                      alt="Michael Rodriguez">
+
+                    <figcaption class="text-[20px] text-[#2b1b12] font-bold">
+                        Sarah Nguyen
+                      <span class="block font-normal text-[14px]">
+                       San Francisco
+                      </span>
+                    </figcaption>
+                  </div>
+
+
+                  <div class="flex items-center gap-1 bg-white rounded px-2 py-1 shrink-0">
+                    <span class="text-yellow-400 text-[18px]">★</span>
+                    <span class="text-[14px] font-semibold text-brand-dark">5.0</span>
+                  </div>
+
+                </div>
+
+
+                <blockquote>
+                  <p>
+                    I had a fantastic experience working with Dwello.
+                    Their expertise and personalized service exceeded my expectations.
+                    I found my dream home quickly and smoothly.
+                    Highly recommended!
+                  </p>
+                </blockquote>
+
+              </figure>
+            </div>
+          </div>
+        </article>
+
+          <article class="testimonial-card">
+            <div class="image__container flex flex-col gap-[24px]">
+              <figure>
+                <img class="max-w-full object-cover w-full rounded-t-[18px] h-[169px]" src="./assets/room-two.jpg"
+                  alt="A room with a bed" height="169">
+              </figure>
+
+              <div class="card__info flex flex-col px-[18px] gap-[15px]">
+                <figure class="flex flex-col gap-[22px]">
+
+
+                  <div class="flex items-center justify-between gap-[10px]">
+
+                    <div class="flex items-center gap-[10px]">
+                      <img class="rounded-[50%] h-[50px] w-[50px]" src="./assets/Person/p2.jpg" width="50" height="50"
+                        alt="Michael Rodriguez">
+
+                      <figcaption class="text-[20px] text-[#2b1b12] font-bold">
+                        Michael Rodriguez
+                        <span class="block font-normal text-[14px]">
+                          San Diego
+                        </span>
+                      </figcaption>
+                    </div>
+
+
+                    <div class="flex items-center gap-1 bg-white rounded px-2 py-1 shrink-0">
+                      <span class="text-yellow-400 text-[18px]">★</span>
+                      <span class="text-[14px] font-semibold text-brand-dark">5.0</span>
+                    </div>
+
+                  </div>
+
+
+                  <blockquote>
+                    <p>
+                      I had a fantastic experience working with Dwello.
+                      Their expertise and personalized service exceeded my expectations.
+                      I found my dream home quickly and smoothly.
+                      Highly recommended!
+                    </p>
+                  </blockquote>
+
+                </figure>
+              </div>
+            </div>
+          </article>
+
+        <article class="testimonial-card">
+          <div class="image__container flex flex-col gap-[24px]">
+            <figure>
+              <img class="max-w-full object-cover w-full rounded-t-[18px] h-[169px]" src="./assets/room-three.jpg"
+                alt="A room with a bed" height="169">
+            </figure>
+
+            <div class="card__info flex flex-col px-[18px] gap-[15px]">
+              <figure class="flex flex-col gap-[22px]">
+
+
+                <div class="flex items-center justify-between gap-[10px]">
+
+                  <div class="flex items-center gap-[10px]">
+                    <img class="rounded-[50%] h-[50px] w-[50px]" src="./assets/Person/p4.jpg" width="50" height="50"
+                      alt="Michael Rodriguez">
+
+                    <figcaption class="text-[20px] text-[#2b1b12] font-bold">
+                        Emily Johnson
+                      <span class="block font-normal text-[14px]">
+                        Los Angeles
+                      </span>
+                    </figcaption>
+                  </div>
+
+
+                  <div class="flex items-center gap-1 bg-white rounded px-2 py-1 shrink-0">
+                    <span class="text-yellow-400 text-[18px]">★</span>
+                    <span class="text-[14px] font-semibold text-brand-dark">5.0</span>
+                  </div>
+
+                </div>
+
+
+                <blockquote>
+                  <p>
+                    I had a fantastic experience working with Dwello.
+                    Their expertise and personalized service exceeded my expectations.
+                    I found my dream home quickly and smoothly.
+                    Highly recommended!
+                  </p>
+                </blockquote>
+
+              </figure>
+            </div>
+          </div>
+        </article>
+        </div>
+        <div class="mt-2xl flex gap-4 mt-8">
+          <button class="btn-primary rounded-[50%] w-[44px] h-[44px] flex justify-center items-center px-6 py-6" aria-label="previous testimonial">
+            &lt; </button>
+              <button class="btn-primary rounded-[50%] w-[44px] h-[44px] flex justify-center items-center px-6 py-6" aria-label="Next testimonial"> &gt;
+              </button>
+        </div>
+      </div>
+    </section>
 
     <!-- T7 — Get-help call to action, with its form.
          A heading, a line of copy, an input and a button. It is a form: it needs
          a form element, a label the input is actually tied to, and an input type
          that suits what is being typed. It does not need to send anywhere. -->
 
+         <section id="get-help" class="px-5 py-15 max-w-7xl mx-auto">
+
+          <h2 class="text-4xl text-black text-center font-extrabold mb-5">Get Help Buying Your Home</h2>
+
+          <p class="max-w-2xl text-center font-bold mb-12 mx-auto">Tell us how to reach you, and we'll get in touch to talk through your next steps.</p>
+
+          <form class="flex flex-col gap-5 my-6 max-w-md mx-auto">
+
+               <div>
+                    <label for="name" class="block mb-2 font-bold text-center">Name</label>
+                    <div class="relative">
+                         <img src="assets/user.svg" alt="" class="absolute left-4 top-1/2 -translate-y-1/2 w-6 h-6 pointer-events-none">
+                         <input type="text" id="name" autocomplete="name" placeholder="Enter your name..." class="peer bg-[#DDC7BB] rounded-2xl shadow-2xs pl-12 pr-12 py-3 w-full placeholder:text-[#5C3A21] placeholder:italic" required>
+                         <img src="assets/check-icon.png" alt="" class="hidden peer-[:valid:not(:placeholder-shown):not(:focus)]:block absolute right-4 top-1/2 -translate-y-1/2 w-6 h-6 pointer-events-none">
+                    </div>
+               </div>
+
+               <div>
+                    <label for="email" class="block mb-2 font-bold text-center">Email</label>
+                    <div class="relative">
+                         <img src="assets/mail.svg" alt="" class="absolute left-4 top-1/2 -translate-y-1/2 w-6 h-6 pointer-events-none">
+                         <input type="email" id="email" autocomplete="email" class="peer bg-[#DDC7BB] rounded-2xl shadow-2xs pl-12 pr-12 py-3 w-full placeholder:text-[#5C3A21] placeholder:italic" placeholder="Enter your email..." required>
+                         <img src="assets/check-icon.png" alt="" class="hidden peer-[:valid:not(:placeholder-shown):not(:focus)]:block absolute right-4 top-1/2 -translate-y-1/2 w-6 h-6 pointer-events-none">
+                    </div>
+               </div>
+
+               <div>
+                    <label for="phone" class="block mb-2 font-bold text-center">Phone (optional)</label>
+                    <div class="relative">
+                         <img src="assets/phone.svg" alt="" class="absolute left-4 top-1/2 -translate-y-1/2 w-6 h-6 pointer-events-none">
+                         <input type="tel" id="phone" autocomplete="tel" pattern="[0-9+ ]{6,}" title="At least 6 characters: digits, spaces and + only" class="peer bg-[#DDC7BB] rounded-2xl shadow-2xs pl-12 pr-12 py-3 w-full placeholder:text-[#5C3A21] placeholder:italic" placeholder="Enter your phone number...">
+                         <img src="assets/check-icon.png" alt="" class="hidden peer-[:valid:not(:placeholder-shown):not(:focus)]:block absolute right-4 top-1/2 -translate-y-1/2 w-6 h-6 pointer-events-none">
+                    </div>
+               </div>
+
+               <button type="submit" class="bg-[#2B1B12] text-white font-bold rounded-xl px-4 py-3 mt-2 w-full">Get in touch</button>
+
+          </form>
+
+          </section>
+
+  </main>
+
+  <!-- T8 — Footer.
+       The logo, the columns of links, whatever legal text you decide belongs.
+       Footers are where heading levels and list markup quietly go wrong,
+       because it looks like decoration and is not. -->
+
+  <footer class="bg-brand-card text-brand-text font-semibold py-15">
+
+    <div class="max-w-7xl mx-auto px-5 flex flex-col gap-10 lg:flex-row">
+
+      <div class="flex flex-col items-start gap-5 max-w-xs">
+        <img src="assets/logo.svg" alt="Dwello logo" width="93" height="29" class="w-36 h-auto">
+        <p>Bringing you closer to your dream home, one click at a time.</p>
+        <button type="button" aria-label="Open live chat" title="Live chat" class="flex items-center justify-center w-14 h-14 rounded-full bg-brand-dark">
+          <img src="assets/support-agent.svg" alt="" width="32" height="32">
+        </button>
+      </div>
+
+      <nav aria-label="Footer" class="grid grid-cols-2 gap-8 md:grid-cols-4 lg:flex-1">
+
+        <div>
+
+          <h2 class="text-brand-dark text-xl font-bold mb-5">About</h2>
+
+          <ul class="flex flex-col gap-4">
+            <li><a href="#" class="hover:underline">Our Story</a></li>
+            <li><a href="#" class="hover:underline">Careers</a></li>
+            <li><a href="#" class="hover:underline">Our Team</a></li>
+            <li><a href="#" class="hover:underline">Resources</a></li>
+          </ul>
+
+        </div>
+
+        <div>
+
+          <h2 class="text-brand-dark text-xl font-bold mb-5">Support</h2>
+
+          <ul class="flex flex-col gap-4">
+            <li><a href="#" class="hover:underline">FAQ</a></li>
+            <li><a href="#get-help" class="hover:underline">Contact Us</a></li>
+            <li><a href="#" class="hover:underline">Help Center</a></li>
+            <li><a href="#" class="hover:underline">Terms of Service</a></li>
+          </ul>
+
+        </div>
+
+        <div>
+
+          <h2 class="text-brand-dark text-xl font-bold mb-5">Find Us</h2>
+
+          <ul class="flex flex-col gap-4">
+            <li><a href="#" class="hover:underline">Events</a></li>
+            <li><a href="#" class="hover:underline">Locations</a></li>
+            <li><a href="#" class="hover:underline">Newsletter</a></li>
+          </ul>
+
+        </div>
+
+        <div>
+
+          <h2 class="text-brand-dark text-xl font-bold mb-5">Our Social</h2>
+
+          <ul class="flex flex-col gap-4">
+            <li>
+              <a href="#" class="flex items-center gap-3 hover:underline">
+                <img src="assets/instagram.svg" alt="" width="24" height="24">
+                Instagram
+              </a>
+            </li>
+            <li>
+              <a href="#" class="flex items-center gap-3 hover:underline">
+                <img src="assets/facebook.svg" alt="" width="24" height="24">
+                Facebook
+              </a>
+            </li>
+            <li>
+              <a href="#" class="flex items-center gap-3 hover:underline">
+                <img src="assets/x.svg" alt="" width="24" height="24">
+                Twitter (X)
+              </a>
+            </li>
+          </ul>
+
+        </div>
+
+      </nav>
+
+    </div>
+
+    <p class="mt-12 px-5 text-center"><small>&copy; 2026 Dwello. All rights reserved.</small></p>
+
+  </footer>
+
     <!-- T8 — Footer.
          The logo, the columns of links, whatever legal text you decide belongs.
          Footers are where heading levels and list markup quietly go wrong,
          because it looks like decoration and is not. -->
-  </body>
+</body>
+
 </html>
