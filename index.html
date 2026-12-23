@@ -19,7 +19,7 @@
   </head>
 
   <body>
-     <header class="w-full max-w-7xl mx-auto p-6 flex items-center justify-between">
+     <header class="relative w-full max-w-7xl mx-auto px-4 py-6 md:p-6 flex items-center justify-between">
           <a href="index.html" class="inline-flex items-end font-extrabold text-[26px] leading-none tracking-tight text-[#2B1B12]" aria-label="Dwello Startseite">
      <svg class="h-[29px] w-auto fill-[#2B1B12]" viewBox="0 0 34 29" xmlns="http://www.w3.org/2000/svg">
           <rect x="0" y="0" width="14" height="2.4"/>
@@ -37,7 +37,7 @@
                <li><a href="#Contacts" class="hover:opacity-70 transition-opacity">Contact</a></li>
              </ul>
           </nav>
-     <div class="flex items-center gap-8">
+     <div class="flex items-center gap-2 md:gap-8">
           <button type="button" class="p-1 hover:opacity-70 transition-opacity" aria-label="Suche öffnen">
                <svg class="size-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <circle cx="11" cy="11" r="8"></circle>    
@@ -50,9 +50,25 @@
                <circle cx="12" cy="7" r="4"></circle>
                </svg>
           </a>
-          <a href="#signup" class="py-2.5 px-6 bg-[#2B1B12] text-white text-sm font-medium rounded-lg hover:bg-[#2B1B12]/90 transition-all">
+          <a href="#signup" class="whitespace-nowrap py-2.5 px-3 sm:px-4 md:px-6 bg-[#2B1B12] text-white text-sm font-medium rounded-lg hover:bg-[#2B1B12]/90 transition-all">
      Sign up
           </a>
+          <details class="md:hidden">
+               <summary class="list-none [&::-webkit-details-marker]:hidden cursor-pointer p-1 hover:opacity-70 transition-opacity">
+                    <span class="sr-only">Menü öffnen</span>
+                    <svg class="size-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                         <path d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+               </summary>
+               <nav aria-label="Hauptnavigation" class="absolute left-0 right-0 top-full z-10 bg-white shadow-md px-4 py-4">
+                    <ul class="flex flex-col gap-4 font-bold text-sm">
+                         <li><a href="#Home" class="hover:opacity-70 transition-opacity">Home</a></li>
+                         <li><a href="#Service" class="hover:opacity-70 transition-opacity">Service</a></li>
+                         <li><a href="#Agents" class="hover:opacity-70 transition-opacity">Agents</a></li>
+                         <li><a href="#Contacts" class="hover:opacity-70 transition-opacity">Contact</a></li>
+                    </ul>
+               </nav>
+          </details>
      </div>
 </header>
     <!--
