@@ -192,7 +192,43 @@
          set, and there is markup that says "these are a set". Watch your heading
          levels: these sit under the section's own heading. -->
 
-  <!-- T5 — Popular residences: the property cards.
+         <section id="why-choose-us" class="px-5 py-15 max-w-7xl mx-auto">
+
+          <h2 class="text-4xl text-black text-center font-extrabold mb-5">Why Choose Us</h2>
+
+          <p class="max-w-2xl text-center font-bold mb-12 mx-auto">Buying a home comes with a lot of paperwork and legal questions. We guide you through all of it, from your first viewing until after you've moved in.</p>
+
+          <ul class="grid grid-cols-1 md:grid-cols-2 gap-5 lg:gap-8 lg:grid-cols-4 my-6">
+
+               <li class="bg-[#DDC7BB] rounded-2xl shadow-2xs px-3 py-2">
+                    <img src="assets/file-search.svg" alt="" class="w-20 h-20 bg-[#FBF5F1] rounded-xl my-3 mx-2 p-4">
+                    <h3 class="font-bold m-2 text-xl">Contract review</h3>
+                    <p class="m-2">We go through your purchase contract with you, so you know exactly what you're signing.</p>
+               </li>
+
+               <li class="bg-[#DDC7BB] rounded-2xl shadow-2xs px-3 py-2">
+                    <img src="assets/calendar-check.svg" alt="" class="w-20 h-20 bg-[#FBF5F1] rounded-xl my-3 mx-2 p-4">
+                    <h3 class="font-bold m-2 text-xl">Notary appointment</h3>
+                    <p class="m-2">We arrange your appointment with the notary and come with you on the day.</p>
+               </li>
+
+               <li class="bg-[#DDC7BB] rounded-2xl shadow-2xs px-3 py-2">
+                    <img src="assets/landmark.svg" alt="" class="w-20 h-20 bg-[#FBF5F1] rounded-xl my-3 mx-2 p-4">
+                    <h3 class="font-bold m-2 text-xl">Land registry</h3>
+                    <p class="m-2">We follow your entry in the land register until the home is officially yours.</p>
+               </li>
+
+               <li class="bg-[#DDC7BB] rounded-2xl shadow-2xs px-3 py-2">
+                    <img src="assets/map-pin-house.svg" alt="" class="w-20 h-20 bg-[#FBF5F1] rounded-xl my-3 mx-2 p-4">
+                    <h3 class="font-bold m-2 text-xl">Address registration</h3>
+                    <p class="m-2">We help you register your new address once you've moved in.</p>
+               </li>
+
+          </ul>
+
+          </section>
+
+    <!-- T5 — Popular residences: the property cards.
          Three cards, each with a photo, a location, the beds-and-baths details
          and a price. This is the section where the same markup repeats with
          different content, so whatever you get right once you get right three
@@ -317,7 +353,48 @@ San Diego                  </span>
          a form element, a label the input is actually tied to, and an input type
          that suits what is being typed. It does not need to send anywhere. -->
 
-  <!-- T8 — Footer.
+         <section id="get-help" class="px-5 py-15 max-w-7xl mx-auto">
+
+          <h2 class="text-4xl text-black text-center font-extrabold mb-5">Get Help Buying Your Home</h2>
+
+          <p class="max-w-2xl text-center font-bold mb-12 mx-auto">Tell us how to reach you, and we'll get in touch to talk through your next steps.</p>
+
+          <form class="flex flex-col gap-5 my-6 max-w-md mx-auto">
+
+               <div>
+                    <label for="name" class="block mb-2 font-bold text-center">Name</label>
+                    <div class="relative">
+                         <img src="assets/user.svg" alt="" class="absolute left-4 top-1/2 -translate-y-1/2 w-6 h-6 pointer-events-none">
+                         <input type="text" id="name" autocomplete="name" placeholder="Enter your name..." class="peer bg-[#DDC7BB] rounded-2xl shadow-2xs pl-12 pr-12 py-3 w-full placeholder:text-[#5C3A21] placeholder:italic" required>
+                         <img src="assets/check-icon.png" alt="" class="hidden peer-[:valid:not(:placeholder-shown):not(:focus)]:block absolute right-4 top-1/2 -translate-y-1/2 w-6 h-6 pointer-events-none">
+                    </div>
+               </div>
+
+               <div>
+                    <label for="email" class="block mb-2 font-bold text-center">Email</label>
+                    <div class="relative">
+                         <img src="assets/mail.svg" alt="" class="absolute left-4 top-1/2 -translate-y-1/2 w-6 h-6 pointer-events-none">
+                         <input type="email" id="email" autocomplete="email" class="peer bg-[#DDC7BB] rounded-2xl shadow-2xs pl-12 pr-12 py-3 w-full placeholder:text-[#5C3A21] placeholder:italic" placeholder="Enter your email..." required>
+                         <img src="assets/check-icon.png" alt="" class="hidden peer-[:valid:not(:placeholder-shown):not(:focus)]:block absolute right-4 top-1/2 -translate-y-1/2 w-6 h-6 pointer-events-none">
+                    </div>
+               </div>
+
+               <div>
+                    <label for="phone" class="block mb-2 font-bold text-center">Phone (optional)</label>
+                    <div class="relative">
+                         <img src="assets/phone.svg" alt="" class="absolute left-4 top-1/2 -translate-y-1/2 w-6 h-6 pointer-events-none">
+                         <input type="tel" id="phone" autocomplete="tel" pattern="[0-9+ ]{6,}" title="At least 6 characters: digits, spaces and + only" class="peer bg-[#DDC7BB] rounded-2xl shadow-2xs pl-12 pr-12 py-3 w-full placeholder:text-[#5C3A21] placeholder:italic" placeholder="Enter your phone number...">
+                         <img src="assets/check-icon.png" alt="" class="hidden peer-[:valid:not(:placeholder-shown):not(:focus)]:block absolute right-4 top-1/2 -translate-y-1/2 w-6 h-6 pointer-events-none">
+                    </div>
+               </div>
+
+               <button type="submit" class="bg-[#2B1B12] text-white font-bold rounded-xl px-4 py-3 mt-2 w-full">Get in touch</button>
+
+          </form>
+
+          </section>
+
+    <!-- T8 — Footer.
          The logo, the columns of links, whatever legal text you decide belongs.
          Footers are where heading levels and list markup quietly go wrong,
          because it looks like decoration and is not. -->
