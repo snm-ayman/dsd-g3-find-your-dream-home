@@ -30,3 +30,11 @@
 
   Everything you write here is yours to type, exactly like the classes are.
 */
+@theme {
+  --color-brand-dark: #2b1b12;
+  --color-brand-text: #4f3527;
+  --color-brand-muted: #695346;
+  --color-brand-card: #ddc7bb;
+  --color-brand-bg: #fef7f2;
+  --font-montserrat: "Montserrat", sans-serif;
+}
