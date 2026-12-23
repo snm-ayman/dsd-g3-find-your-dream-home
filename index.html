@@ -34,10 +34,13 @@
     @layer components {
       .btn-primary {
         @apply rounded-lg border border-brand-dark bg-brand-dark px-6 py-2 text-lg text-white
-        transition-shadow duration-200
-        hover:shadow-md hover:shadow-brand-muted/20
-        hover:cursor-pointer
-        focus:outline-2 focus:outline-offset-2 focus:outline-brand-dark;
+          hover:cursor-pointer
+          hover:shadow-lg
+          hover:shadow-brand-muted/40
+          transition-shadow duration-200 ease-in-out
+          focus:outline-2
+          focus:outline-offset-2
+          focus:outline-brand-dark
       }
 
       .search-input {
