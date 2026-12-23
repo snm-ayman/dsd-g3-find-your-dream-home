@@ -31,6 +31,8 @@
       --font-montserrat: "Montserrat", sans-serif;
     }
 
+    
+
     @layer components {
       .btn-primary {
         @apply rounded-lg border border-brand-dark bg-brand-dark px-6 py-2 text-lg text-white
@@ -56,7 +58,60 @@
 </head>
 
 <body class="font-montserrat">
+     <header class="relative w-full max-w-7xl mx-auto px-4 py-6 md:p-6 flex items-center justify-between">
+          <a href="index.html" class="inline-flex items-end font-extrabold text-[26px] leading-none tracking-tight text-[#2B1B12]" aria-label="Dwello Startseite">
+     <svg class="h-[29px] w-auto fill-[#2B1B12]" viewBox="0 0 34 29" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="14" height="2.4"/>
+          <rect x="0" y="4.5" width="24" height="2.4"/>
+          <rect x="0" y="9" width="2.4" height="20"/>
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M6 9H17C24.5 9 30 13.5 30 19C30 24.5 24.5 29 17 29H6V9ZM12.5 13.8V24.2H16.8C20.8 24.2 23.5 22 23.5 19C23.5 16 20.8 13.8 16.8 13.8H12.5Z"/>
+     </svg>
+     <span class="-ml-[2px]">wello</span>
+</a>
+          <nav aria-label="Hauptnavigation" class="hidden md:block">
+             <ul class="flex items-center gap-8 font-bold text-sm">
+               <li><a href="#Home" class="hover:opacity-70 transition-opacity">Home</a></li>
+               <li><a href="#Service" class="hover:opacity-70 transition-opacity">Service</a></li>
+               <li><a href="#Agents" class="hover:opacity-70 transition-opacity">Agents</a></li>
+               <li><a href="#Contacts" class="hover:opacity-70 transition-opacity">Contact</a></li>
+             </ul>
+          </nav>
+     <div class="flex items-center gap-2 md:gap-8">
+          <button type="button" class="p-1 hover:opacity-70 transition-opacity" aria-label="Suche öffnen">
+               <svg class="size-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <circle cx="11" cy="11" r="8"></circle>    
+                    <path d="m21 21-4.3-4.3"></path> 
+               </svg>
+          </button>
+          <a href="#profile" class="p-1 hover:opacity-70 transition-opacity" aria-label="Benutzerprofil">
+               <svg class="size-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+               <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
+               <circle cx="12" cy="7" r="4"></circle>
+               </svg>
+          </a>
+          <a href="#signup" class="whitespace-nowrap py-2.5 px-3 sm:px-4 md:px-6 bg-[#2B1B12] text-white text-sm font-medium rounded-lg hover:bg-[#2B1B12]/90 transition-all">
+     Sign up
+          </a>
+          <details class="md:hidden">
+               <summary class="list-none [&::-webkit-details-marker]:hidden cursor-pointer p-1 hover:opacity-70 transition-opacity">
+                    <span class="sr-only">Menü öffnen</span>
+                    <svg class="size-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                         <path d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+               </summary>
+               <nav aria-label="Hauptnavigation" class="absolute left-0 right-0 top-full z-10 bg-white shadow-md px-4 py-4">
+                    <ul class="flex flex-col gap-4 font-bold text-sm">
+                         <li><a href="#Home" class="hover:opacity-70 transition-opacity">Home</a></li>
+                         <li><a href="#Service" class="hover:opacity-70 transition-opacity">Service</a></li>
+                         <li><a href="#Agents" class="hover:opacity-70 transition-opacity">Agents</a></li>
+                         <li><a href="#Contacts" class="hover:opacity-70 transition-opacity">Contact</a></li>
+                    </ul>
+               </nav>
+          </details>
+     </div>
+</header>
   <!--
+
       This file is yours to type.
 
       The eight markers below are the tasks from README.md, in page order. They
